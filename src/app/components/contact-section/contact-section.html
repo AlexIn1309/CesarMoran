@@ -1,0 +1,31 @@
+<section id="contacto" class="contact-section">
+  <span class="eyebrow">¿LISTO PARA LA SIGUIENTE MISIÓN?</span>
+  <h2>Construyamos algo<br /><span>que valga la pena.</span></h2>
+  <p>Conversemos sobre backend, ideas y nuevos proyectos.</p>
+
+  <div class="contact-links">
+    @if (profile.email) {
+      <a class="button primary" [href]="'mailto:' + profile.email"> {{ profile.email }} ↗ </a>
+    } @else {
+      <span class="contact-placeholder">✉ Correo por agregar</span>
+    }
+
+    @if (profile.phone) {
+      <a [href]="'tel:' + profile.phone">{{ profile.phone }}</a>
+    } @else {
+      <span class="contact-placeholder">⌕ Teléfono por agregar</span>
+    }
+
+    @if (profile.linkedin) {
+      <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    } @else {
+      <span class="contact-placeholder">in LinkedIn por agregar</span>
+    }
+
+    @if (profile.github) {
+      <a [href]="profile.github" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    } @else {
+      <span class="contact-placeholder">GitHub por agregar</span>
+    }
+  </div>
+</section>

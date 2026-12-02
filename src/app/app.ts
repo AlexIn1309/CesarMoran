@@ -1,8 +1,29 @@
-import { Component, signal } from '@angular/core';
-import { ExperienceCard } from './components/experience-card';
-import { TechnologySection } from './components/technology-section';
-import { EducationSection } from './components/education-section';
-import { ContactSection } from './components/contact-section';
-import { experiences, profile } from './resume.data';
-@Component({ selector: 'app-root', imports: [ExperienceCard, TechnologySection, EducationSection, ContactSection], templateUrl: './app.html', styleUrl: './app.scss' })
-export class App { experiences = experiences; profile = profile; menuOpen = signal(false); }
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ContactSection } from './components/contact-section/contact-section';
+import { EducationSection } from './components/education-section/education-section';
+import { ExperienceSection } from './components/experience-section/experience-section';
+import { Footer } from './components/footer/footer';
+import { Header } from './components/header/header';
+import { Hero } from './components/hero/hero';
+import { RepositoriesSection } from './components/repositories-section/repositories-section';
+import { StackStrip } from './components/stack-strip/stack-strip';
+import { TechnologySection } from './components/technology-section/technology-section';
+
+@Component({
+  selector: 'app-root',
+  imports: [
+    ContactSection,
+    EducationSection,
+    ExperienceSection,
+    Footer,
+    Header,
+    Hero,
+    RepositoriesSection,
+    StackStrip,
+    TechnologySection,
+  ],
+  templateUrl: './app.html',
+  styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class App {}

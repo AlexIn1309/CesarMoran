@@ -1,0 +1,117 @@
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.education-card {
+  border: 1px solid #39333f;
+  background: #18171e;
+}
+
+.education-card summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 23px;
+}
+
+.education-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.education-icon {
+  font: 26px monospace;
+  color: var(--purple);
+}
+
+.education-card summary > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.education-card small {
+  font: 8px monospace;
+  color: var(--purple);
+  letter-spacing: 1px;
+}
+
+.education-card strong {
+  font-size: 17px;
+}
+
+.education-card .muted {
+  font-size: 11px;
+}
+
+.expand {
+  margin-left: auto;
+  color: var(--purple);
+}
+
+details[open] .expand {
+  transform: rotate(45deg);
+}
+
+.education-card > p {
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 0 24px 24px;
+  color: var(--muted);
+}
+
+.skills-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 65px;
+}
+
+.skills-section p {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-list > span {
+  border: 1px solid #39333f;
+  background: #19171e;
+  padding: 10px 12px;
+  font-size: 11px;
+}
+
+.skill-list b {
+  font-weight: 400;
+  color: var(--mint);
+  margin-right: 5px;
+}
+
+.method {
+  color: #aea6bc;
+  font-size: 11px !important;
+}
+
+.method span {
+  color: var(--mint);
+  margin-right: 7px;
+}
+
+@media (max-width: 700px) {
+  .education-grid,
+  .skills-section {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-section {
+    gap: 25px;
+    padding-bottom: 45px;
+  }
+}

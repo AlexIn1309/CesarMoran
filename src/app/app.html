@@ -1,19 +1,15 @@
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<header class="site-header">
-	<a class="brand" href="#inicio" aria-label="César Moran, inicio"><span class="brand-icon">C<span>M</span></span><span>CÉSAR MORAN<span class="brand-dot">.</span></span></a><button class="menu-toggle" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="navigation">MENÚ ☰</button><nav id="navigation" [class.mobile-open]="menuOpen()" aria-label="Navegación principal"><a href="#experiencia" (click)="menuOpen.set(false)">Experiencia</a><a href="#tecnologias" (click)="menuOpen.set(false)">Tecnologías</a><a href="#formacion" (click)="menuOpen.set(false)">Formación</a><a href="#contacto" class="nav-contact" (click)="menuOpen.set(false)">Hablemos <span>↗</span></a></nav>
-</header>
+<app-header />
 
-<main id="contenido"><section id="inicio" class="hero">
-	<div class="hero-copy">
-		<div class="hero-label"><span class="status-dot"></span> PLAYER 01 <span class="label-divider">/</span> BACKEND DEVELOPER</div>
-			<h1>Código sólido.<br>Ideas sin <span>límites.</span></h1>
-				<p class="hero-description">Soy <strong>César Moran</strong>, desarrollador backend.<br>Transformo ideas en soluciones con <strong>.NET, Web API<br class="desktop-break"> y SQL.</strong> También desarrollo con Angular.</p><div class="hero-buttons"><a class="button primary" href="#experiencia"><span>▶</span> EXPLORAR EXPERIENCIA</a><a class="button secondary" href="#contacto">CONTACTAR <span>↗</span></a></div><div class="hero-foot"><span>BACKEND EN EL ADN</span><span class="little-pixels">▪ ▪ ▪</span><span>APRENDIZAJE EN MODO ON</span></div></div>
-<div class="hero-art" aria-label="Ilustración de una terminal de desarrollo retro"><span class="art-star star-one">✦</span><span class="art-star star-two">+</span><div class="floating-tag tag-api">&lt;/&gt; API REST</div><div class="terminal"><div class="terminal-bar"><span><i></i><i></i><i></i></span><small>cesar-moran / backend</small><span>─ □</span></div><div class="terminal-screen"><div class="terminal-line">&gt; iniciar_desarrollador<span class="blink">_</span></div><div class="pixel-avatar" aria-hidden="true"><div class="avatar-hair"></div><div class="avatar-face"></div><div class="avatar-eyes"></div><div class="avatar-body"></div><div class="avatar-laptop"><span>&lt;/&gt;</span></div></div><div class="terminal-code"><span>const</span> developer = &#123;<br>&nbsp; nombre: <em>"César Moran"</em>,<br>&nbsp; enfoque: <em>"Backend"</em>,<br>&nbsp; stack: [<em>"C#", ".NET", "SQL"</em>]<br>&#125;;</div><div class="terminal-ready"><span>●</span> SISTEMA LISTO <span>100%</span></div></div></div><div class="floating-tag tag-cloud">ϟ CLOUD + SERVERLESS</div><span class="art-caption">BUILD. DEBUG. LEVEL UP.</span><div class="art-grid"></div></div></section>
+<main id="contenido">
+  <app-hero />
+  <app-stack-strip />
+  <app-experience-section />
+  <app-technology-section />
+  <app-repositories-section />
+  <app-education-section />
+  <app-contact-section />
+</main>
 
-<div class="stack-strip"><span>MI STACK PRINCIPAL</span><b>C#</b><i>✧</i><b>.NET</b><i>✧</i><b>WEB API</b><i>✧</i><b>SQL</b><i>✧</i><b>ANGULAR</b><span class="strip-end">&lt; / &gt;</span></div>
-<section id="experiencia" class="section"><div class="section-heading"><div><span class="eyebrow">01 / HISTORIAL DE MISIONES</span><h2>Experiencia en el mundo real<span>.</span></h2></div><p class="section-note">CADA PROYECTO, UN NUEVO NIVEL.<br>HAZ CLIC PARA EXPLORAR ↙</p></div><div class="experience-grid">@for (experience of experiences; track experience.company; let i = $index) { <app-experience-card [experience]="experience" [index]="i"/> }</div><p class="section-hint"><span>✦</span> Pasa sobre una tarjeta y descubre la historia detrás del código.</p></section>
-<app-technology-section/>
-<section id="proyectos" class="section"><div class="section-heading"><div><span class="eyebrow">BONUS / CÓDIGO ABIERTO</span><h2>Del editor al repositorio<span>.</span></h2></div><span class="section-note">GITHUB / 02 SLOTS</span></div><div class="repository-grid">@for (repo of profile.repositories; track $index) { <article class="repository"><span class="repo-icon">&lt;/&gt;</span><div><span class="eyebrow">PROYECTO 0{{ $index + 1 }}</span><h3>{{ repo.name }}</h3><p>{{ repo.description }}</p>@if (repo.url) { <a [href]="repo.url" target="_blank" rel="noopener noreferrer">VER EN GITHUB ↗</a> } @else { <span class="pending">ENLACE POR AGREGAR</span> }</div><span class="repo-corner">↗</span></article> }</div></section>
-<app-education-section/><app-contact-section/>
-</main><footer><a class="brand" href="#inicio">CM<span class="brand-dot">.</span></a><span>© 2026 CÉSAR MORAN · HECHO CON ANGULAR</span><a href="#inicio">VOLVER AL INICIO ↑</a></footer>
+<app-footer />

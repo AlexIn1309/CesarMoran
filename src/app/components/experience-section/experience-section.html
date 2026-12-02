@@ -1,0 +1,13 @@
+<section id="experiencia" class="section">
+  <div class="section-heading">
+    <div>
+      <h2>Experiencia Real</h2>
+    </div>
+  </div>
+
+  <div class="experience-grid">
+    @for (experience of experiences; track experience.company; let i = $index) {
+      <app-experience-card [experience]="experience" [index]="i" />
+    }
+  </div>
+</section>

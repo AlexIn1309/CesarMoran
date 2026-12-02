@@ -1,0 +1,37 @@
+<article class="experience-card" [style.--accent]="experience().color" [class.is-open]="open()">
+  <button
+    class="experience-cover"
+    type="button"
+    (click)="toggle()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="'job-' + index()"
+  >
+    <span class="card-top">
+      <span>Experiencia 0{{ index() + 1 }}</span>
+      <span>{{ experience().period }}</span>
+    </span>
+    <span class="job-icon" aria-hidden="true">{{ experience().icon }}</span>
+    <span class="company">{{ experience().company }}</span>
+    <span class="role">{{ experience().role }}</span>
+    <span class="card-bottom">
+      <span>{{ open() ? 'CERRAR' : 'EXPLORAR' }}</span>
+      <span>{{ open() ? '−' : '↗' }}</span>
+    </span>
+  </button>
+
+  @if (open()) {
+    <div class="job-detail" [id]="'job-' + index()">
+      <p>{{ experience().summary }}</p>
+      <h4>EL RETO Y LA SOLUCIÓN</h4>
+      <p class="muted">{{ experience().problem }}</p>
+      <h4>HERRAMIENTAS</h4>
+      <div class="tags">
+        @for (tool of experience().tools; track tool) {
+          <span>{{ tool }}</span>
+        } @empty {
+          <span>Por completar</span>
+        }
+      </div>
+    </div>
+  }
+</article>

@@ -1,0 +1,26 @@
+<section id="proyectos" class="section">
+  <div class="section-heading">
+    <div>
+      <h2>Del editor al repositorio<span>.</span></h2>
+    </div>
+  </div>
+
+  <div class="repository-grid">
+    @for (repo of profile.repositories; track $index) {
+      <article class="repository">
+        <span class="repo-icon">&lt;/&gt;</span>
+        <div>
+          <span class="eyebrow">PROYECTO 0{{ $index + 1 }}</span>
+          <h3>{{ repo.name }}</h3>
+          <p>{{ repo.description }}</p>
+          @if (repo.url) {
+            <a [href]="repo.url" target="_blank" rel="noopener noreferrer">VER EN GITHUB ↗</a>
+          } @else {
+            <span class="pending">ENLACE POR AGREGAR</span>
+          }
+        </div>
+        <span class="repo-corner">↗</span>
+      </article>
+    }
+  </div>
+</section>

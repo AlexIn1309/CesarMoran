@@ -1,0 +1,28 @@
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+app-experience-card {
+  min-width: 0;
+}
+
+.section-hint {
+  font-size: 10px;
+  color: #91899d;
+  text-align: center;
+  margin-top: 23px;
+}
+
+.section-hint span {
+  color: var(--purple);
+  margin-right: 7px;
+}
+
+@media (max-width: 700px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

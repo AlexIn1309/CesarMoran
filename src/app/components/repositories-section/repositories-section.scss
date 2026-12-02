@@ -1,0 +1,66 @@
+.repository-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.repository {
+  position: relative;
+  display: flex;
+  gap: 23px;
+  border: 1px solid #39333f;
+  background: #15151b;
+  padding: 27px;
+}
+
+.repo-icon {
+  font: bold 24px monospace;
+  color: var(--purple);
+}
+
+.repository .eyebrow {
+  font-size: 8px;
+}
+
+.repository h3 {
+  font-size: 18px;
+  margin: 9px 0;
+}
+
+.repository p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #a49bad;
+  max-width: 280px;
+}
+
+.pending,
+.repository a {
+  display: inline-block;
+  margin-top: 17px;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  color: #aba0ba;
+}
+
+.repository a {
+  color: var(--mint);
+}
+
+.repo-corner {
+  position: absolute;
+  right: 18px;
+  top: 20px;
+  color: #7c6b8e;
+}
+
+@media (max-width: 700px) {
+  .repository-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .repository {
+    padding: 23px;
+    gap: 15px;
+  }
+}
